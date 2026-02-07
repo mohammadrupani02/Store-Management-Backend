@@ -1,0 +1,32 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {"StorageAccountName": {
+        "type": "string",
+        "metadata": {
+            "description": "Storage account name"
+        },
+        "minLength":3,
+        "maxLength":11
+    }},
+    "functions": [],
+    "variables": {"uniqueStringName": "[concat(parameters('StorageAccountName'),uniqueString(resourceGroup().id))]"},
+    "resources": [{
+        "name": "[variables('uniqueStringName')]",
+        "type": "Microsoft.Storage/storageAccounts",
+        "apiVersion": "2023-05-01",
+        "tags": {
+            "displayName": "InventoryManagementStorageAccount"
+        },
+        "location": "[resourceGroup().location]",
+        "kind": "StorageV2",
+        "sku": {
+            "name": "Premium_LRS",
+            "tier": "Premium"
+        }
+    }],
+    "outputs": {"resourceName": {
+        "type": "string",
+        "value": "[resourceGroup().name]"
+    }}
+}
